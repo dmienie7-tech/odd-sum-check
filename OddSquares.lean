@@ -17,7 +17,7 @@ theorem sum_odd_eq_sq (n : Nat) : sumOdd n = n * n := by
     rfl
   | succ m ih =>
     simp [sumOdd, ih]
-    omega
+    ring
 
 /-- Corollary restricted strictly to positive integers `n ≥ 1`. -/
 theorem sum_odd_pos_eq_sq (n : Nat) (_hn : n ≥ 1) : sumOdd n = n * n :=
@@ -35,4 +35,4 @@ theorem sum_odd_int_eq_sq (n : Nat) : sumOddInt n = (n : Int) * (n : Int) := by
     rfl
   | succ m ih =>
     simp [sumOddInt, ih]
-    omega
+    ring
