@@ -4,3 +4,5 @@ defaultTargets = ["OddSquares"]
 
 [[lean_lib]]
 name = "OddSquares"
+
+[[require]], name = "mathlib", git = "[https://github.com/leanprover-community/mathlib4.git](https://github.com/leanprover-community/mathlib4.git)"
