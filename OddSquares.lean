@@ -1,3 +1,5 @@
+import Mathlib
+
 /-
 Formal proof of the theorem:
 For all integers n ≥ 1, ∑_{k=1}^{n} (2k - 1) = n².
