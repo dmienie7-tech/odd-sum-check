@@ -1,0 +1,27 @@
+name: Lean 4 Build & Axiom Audit
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan (Lean 4)
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Show Lean version
+        run: lean --version
+
+      - name: Build project with Lake
+        run: lake build
+
+      - name: Run Axiom Audit
+        run: lake env lean AxiomAudit.lean
