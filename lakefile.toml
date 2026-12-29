@@ -1,0 +1,6 @@
+name = "odd_sum_check"
+version = "0.1.0"
+defaultTargets = ["OddSquares"]
+
+[[lean_lib]]
+name = "OddSquares"
