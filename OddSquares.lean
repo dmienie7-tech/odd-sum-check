@@ -4,6 +4,7 @@ import Mathlib
 Formal proof of the theorem:
 For all integers n ≥ 1, ∑_{k=1}^{n} (2k - 1) = n².
 (With the standard empty-sum convention sumOdd 0 = 0 = 0².)
+
 Self-contained: relies solely on core Lean 4 (no Mathlib required).
 -/
 
@@ -19,7 +20,7 @@ theorem sum_odd_eq_sq (n : Nat) : sumOdd n = n * n := by
     rfl
   | succ m ih =>
     simp [sumOdd, ih]
-    ring
+    omega
 
 /-- Corollary restricted strictly to positive integers `n ≥ 1`. -/
 theorem sum_odd_pos_eq_sq (n : Nat) (_hn : n ≥ 1) : sumOdd n = n * n :=
@@ -37,4 +38,4 @@ theorem sum_odd_int_eq_sq (n : Nat) : sumOddInt n = (n : Int) * (n : Int) := by
     rfl
   | succ m ih =>
     simp [sumOddInt, ih]
-    ring
+    omega
